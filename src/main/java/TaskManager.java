@@ -43,7 +43,7 @@ public class TaskManager {
     // Add a new task (Sử dụng SQL INSERT)
     // ========================================
     public void addTask(Task newTask){
-        storage.addTask(newTask); // Thêm vào CSDL
+        storage.addTasks(newTask); // Thêm vào CSDL
         loadTasks(); // Tải lại để cập nhật danh sách và có ID mới
     }
 
@@ -72,7 +72,7 @@ public class TaskManager {
             listTasks.remove(index); // Xóa khỏi danh sách hiện tại
             listTasks.add(index, newTask); // Thêm lại vào vị trí cũ (hoặc chỉ cần load lại)
 
-            storage.updateTask(newTask); // Cập nhật CSDL
+            storage.updateTasks(newTask); // Cập nhật CSDL
             loadTasks(); // Tải lại để đảm bảo đồng bộ
         }
     }
@@ -85,7 +85,7 @@ public class TaskManager {
         if (index >= 0 && index < listTasks.size()){
             Task taskToUpdate = listTasks.get(index);
             taskToUpdate.setStatus("Done");
-            storage.updateTask(taskToUpdate); // Cập nhật trạng thái trong CSDL
+            storage.updateTasks(taskToUpdate); // Cập nhật trạng thái trong CSDL
             loadTasks(); // Tải lại
         }
     }
