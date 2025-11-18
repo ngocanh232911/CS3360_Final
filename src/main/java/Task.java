@@ -9,6 +9,7 @@ public class Task{
     // ========================================
     // Attributes
     // ========================================
+    private int id;
     private String name;
     private String description;
     private LocalDateTime createdDate;
@@ -22,9 +23,27 @@ public class Task{
     // Constructor
     // ========================================
     public Task (String name, String description, LocalDate dateDeadline, String timeDeadline, Priority priority){
+        this.id = -1;
         this.name = name;
         this.description = description;
         this.createdDate = LocalDateTime.now();
+
+        this.dateDeadline = dateDeadline;
+        this.timeDeadline = timeDeadline;
+        LocalTime time = LocalTime.parse(timeDeadline);
+        this.deadline = LocalDateTime.of(dateDeadline, time);
+
+        this.priority = priority != null ? priority : Priority.MEDIUM;
+        this.status = "Not done yet";
+    }
+    // ========================================
+    // Constructor (Dùng khi LOAD từ CSDL) <--- MỚI
+    // ========================================
+    public Task (int id, String name, String description, LocalDate dateDeadline, String timeDeadline, Priority priority){
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.createdDate = LocalDateTime.now(); // Sẽ được set lại bằng dữ liệu CSDL
 
         this.dateDeadline = dateDeadline;
         this.timeDeadline = timeDeadline;
@@ -38,6 +57,9 @@ public class Task{
     // ========================================
     // Getters
     // ========================================
+    public int getId(){
+        return id;
+    }
     public String getName(){
         return name;
     }
@@ -66,6 +88,9 @@ public class Task{
     // ========================================
     // Setters
     // ========================================
+    public void setId(int id){
+        this.id = id;
+    }
     public void setName(String name){
         this.name = name;
     }
